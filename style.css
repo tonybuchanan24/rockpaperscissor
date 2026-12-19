@@ -1,7 +1,62 @@
+body  {
+    display: flex;
+    justify-content: center;
+    align-items: center;   
+    flex-direction: column;
+    height: 90vh;
+    background-color: #222222;
+    word-wrap: break-word;
+    text-align: center;
+}
+
+header {
+color: #F0EAD6;
+font-size: 3rem;
+font-family: 'Courier New', Courier, monospace;
+
+}
+
 #game-container {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  background-color: #f0f0f0;
+  background-color: #222222;
+  width: 80vh;
 }   
+
+#game-container p {
+  font-family: 'Courier New', Courier, monospace;
+  color: #F0EAD6;
+
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+
+}
+
+
+#rock, #paper, #scissors {
+  display: flex;
+  justify-content: center;  
+  align-items: center;
+  width: 6rem;
+  height: 2rem;
+  margin: 10px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #222222;
+  color: #F0EAD6;
+}
+
+#rock:hover, #paper:hover, #scissors:hover {
+    color: green;
+}
+
+.resu {
+color: #222222;
+}
