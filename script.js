@@ -52,21 +52,50 @@ function userChoice(input){
 
 }
 
-function playRound(user, computer){
-    if (computer === 'Rock' && user === 'Paper'){
-        return 'You Win!' + ' You Chose ' + user + ', I Chose ' + computer
-    } else if (computer === 'Paper' && user === 'Scissors'){
-        return 'You Win!' + ' You Chose ' + user + ', I Chose ' + computer
-    } else if (computer === 'Scissors' && user === 'Rock'){
-        return 'You Win!' + ' You Chose ' + user + ', I Chose ' + computer
-    } else if (computer === user){
-        return "It's a Tie!" + ' You Chose ' + user + ', I Chose ' + computer
+function greet(){
+    return 'Hello World'
+} 
+
+let userHand = userChoice(1)
+let computerHand = computerInput ()
+
+
+let userPoints = 0
+let computerPoints = 0
+
+
+
+function playRound(userHand, computerHand){
+    if (computerHand === 'Rock' && userHand === 'Paper'){
+        return  'You Win'
+    } else if (computerHand === 'Paper' && userHand === 'Scissors'){
+        return 'You Win'
+    } else if (computerHand === 'Scissors' && userHand === 'Rock'){
+        return 'You Win'
+    } else if (computerHand === userHand){
+        return 'It was a Tie'
     } else {
-        return 'You Lose!' + ' You Chose ' + user + ', I Chose ' + computer
+        return 'You Lose'
     };
 }
 
-console.log(playRound(userChoice(3),computerInput()));
+function scoreKeeper(result){
+    if(result === 'You Win'){
+        userPoints++
+        return userPoints
+    } else if (result === 'You Win'){
+        computerPoints++
+        return computerPoints
+    } else if (result === 'It was a Tie'){
+        return 'It was a Tie'
+    };
+}
+
+
+
+
+
+console.log(scoreKeeper(playRound(userChoice(1),computerHand)))
 
 
 // exucute plaRound and determine winner
