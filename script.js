@@ -84,7 +84,6 @@ function playGame(){
     } 
 }
 
-
 console.log(playGame())
 console.log(`Your Points = ${userPoints}\nMy Points = ${computerPoints}`)
 console.log(roundWinner())
