@@ -52,9 +52,6 @@ function userChoice(input){
 
 }
 
-function greet(){
-    return 'Hello World'
-} 
 
 let userHand = userChoice(1)
 let computerHand = computerInput ()
@@ -79,11 +76,15 @@ function playRound(userHand, computerHand){
     };
 }
 
+
+
+
+
 function scoreKeeper(result){
     if(result === 'You Win'){
         userPoints++
         return userPoints
-    } else if (result === 'You Win'){
+    } else if (result === 'You Lose'){
         computerPoints++
         return computerPoints
     } else if (result === 'It was a Tie'){
@@ -91,12 +92,46 @@ function scoreKeeper(result){
     };
 }
 
+function roundWinner(){
+    if(computerPoints > userPoints){
+        let winner = 'Me'
+        return winner
+    } else if(computerPoints < userPoints){
+        let winner = 'You'
+        return winner
+    } else{
+        return 'Tie'
+    }
+}
 
 
 
 
-console.log(scoreKeeper(playRound(userChoice(1),computerHand)))
 
+
+function playGame(){
+    for (let i = 0; i < 5; i++){
+        let userHand = userChoice(1)
+        let computerHand = computerInput()
+        let roundResult = playRound(userHand, computerHand)
+        let result = roundResult
+        
+
+
+        playRound(userHand,computerHand)
+        scoreKeeper(result)
+
+        console.log(`You chose ${userHand}, and I chose ${computerHand}, ${result}`)
+    } 
+
+}
+
+let winner = roundWinner()
+
+
+console.log(playGame())
+console.log(`Your Points = ${userPoints}\nMy Points = ${computerPoints}`)
+console.log(roundWinner())
 
 // exucute plaRound and determine winner
 // roundWinner adds point 
